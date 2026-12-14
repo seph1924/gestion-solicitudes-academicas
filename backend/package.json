@@ -1,8 +1,11 @@
 {
   "name": "gestion-solicitudes-api",
   "version": "1.0.0",
-  "description": "API REST de la Plataforma de Gestión de Solicitudes Académicas (PA2)",
+  "description": "API REST de la Plataforma de Gestión de Solicitudes Académicas (desplegada en Render con MongoDB Atlas)",
   "main": "src/server.js",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",

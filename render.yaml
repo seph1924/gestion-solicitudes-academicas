@@ -1,0 +1,39 @@
+# Blueprint de Render: despliegue del backend (API REST Node.js/Express).
+# Render lee este archivo desde la raíz del repositorio (New > Blueprint).
+# Documentación: https://render.com/docs/blueprint-spec
+#
+# IMPORTANTE: aquí NO se escriben secretos. Los valores sensibles se marcan con
+# "sync: false" y se ingresan en el panel de Render al crear el servicio.
+
+services:
+  - type: web
+    name: gestion-solicitudes-api
+    runtime: node
+    plan: free
+    rootDir: backend              # el backend vive en la carpeta /backend del monorepo
+    buildCommand: npm ci          # instala exactamente lo que dice package-lock.json
+    startCommand: npm start       # node src/server.js
+    healthCheckPath: /api/health  # responde 200 solo si MongoDB Atlas está conectado
+    envVars:
+      - key: NODE_ENV
+        value: production
+
+      # Cadena de conexión de MongoDB Atlas (contiene usuario y contraseña).
+      # Se pega en el panel de Render; nunca en el repositorio.
+      - key: MONGODB_URI
+        sync: false
+
+      # Render genera una clave aleatoria de 256 bits para firmar los JWT.
+      - key: JWT_SECRET
+        generateValue: true
+
+      - key: JWT_EXPIRES_IN
+        value: 1h
+
+      # Orígenes (frontends) autorizados por CORS, separados por coma.
+      # Si se despliega otro frontend (p. ej. Next.js), se agrega su URL aquí.
+      - key: CORS_ORIGIN
+        value: https://gestion-solicitudes-academicas.vercel.app
+
+      - key: LOG_LEVEL
+        value: info
