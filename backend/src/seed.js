@@ -1,8 +1,22 @@
 // Carga solicitudes de ejemplo en MongoDB para probar la integración con el frontend.
-// Uso: npm run seed   (borra las solicitudes existentes y vuelve a insertarlas)
+// Uso local:  npm run seed            (borra las solicitudes existentes y vuelve a insertarlas)
+// Uso Atlas:  npm run seed -- --confirmar
+//   Contra una base remota (MongoDB Atlas) se exige --confirmar para no borrar
+//   por accidente datos reales de la base desplegada.
 const mongoose = require('mongoose');
+const { mongodbUri } = require('./config/env');
 const connectDB = require('./config/db');
 const Solicitud = require('./models/Solicitud');
+
+const esRemota = !/^mongodb:\/\/(127\.0\.0\.1|localhost)[:/]/.test(mongodbUri);
+if (esRemota && !process.argv.includes('--confirmar')) {
+  console.error(
+    'La base de datos configurada en MONGODB_URI es remota (Atlas).\n' +
+    'El seed BORRA todas las solicitudes antes de insertar las de ejemplo.\n' +
+    'Si estás seguro, ejecuta:  npm run seed -- --confirmar'
+  );
+  process.exit(1);
+}
 
 const solicitudes = [
   {
