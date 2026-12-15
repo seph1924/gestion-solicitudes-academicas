@@ -1,4 +1,3 @@
-
 import axios from 'axios';
 import { logger } from '../utils/logger';
 
@@ -27,6 +26,8 @@ const MENSAJES_HTTP = {
   500: 'Error interno del servidor. Intente nuevamente más tarde.'
 };
 
+const METODOS_MUTADORES = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
+
 // Instancia única de Axios
 const api = axios.create({
   baseURL: API_URL,
@@ -39,9 +40,15 @@ const api = axios.create({
 
 // Interceptor de solicitudes
 api.interceptors.request.use((config) => {
+  const metodo = (config.method || 'get').toUpperCase();
+  if (METODOS_MUTADORES.has(metodo)) {
+    config.headers = config.headers || {};
+    config.headers['X-Requested-With'] = 'XMLHttpRequest';
+  }
+
   if (import.meta.env.DEV) {
     logger.debug(
-      `[API] -> ${config.method?.toUpperCase()} ${config.baseURL}${config.url}`
+      `[API] -> ${metodo} ${config.baseURL}${config.url}`
     );
   }
 
