@@ -2,6 +2,7 @@ const mongoose = require('mongoose');
 const app = require('./app');
 const { port, nodeEnv } = require('./config/env');
 const connectDB = require('./config/db');
+const crearServidor = require('./config/https');
 const log = require('./utils/logger');
 
 // Errores que nadie capturó: se registran antes de cerrar el proceso
@@ -14,8 +15,9 @@ process.on('uncaughtException', (error) => {
 });
 
 connectDB().then(() => {
-  const servidor = app.listen(port, () => {
-    log.info(`Servidor escuchando en http://localhost:${port}`, { entorno: nodeEnv });
+  const { servidor, protocolo } = crearServidor(app);
+  servidor.listen(port, () => {
+    log.info(`Servidor escuchando en ${protocolo}://localhost:${port}`, { entorno: nodeEnv });
   });
 
   // Cierre ordenado: deja de aceptar conexiones y cierra MongoDB

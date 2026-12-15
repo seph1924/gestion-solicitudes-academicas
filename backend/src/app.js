@@ -4,6 +4,7 @@ const cookieParser = require('cookie-parser');
 
 const { corsOrigin } = require('./config/env');
 
+const { configurarSeguridad } = require('./middlewares/seguridad');
 const logger = require('./middlewares/logger');
 const notFound = require('./middlewares/notFound');
 const errorHandler = require('./middlewares/errorHandler');
@@ -11,6 +12,9 @@ const errorHandler = require('./middlewares/errorHandler');
 const routes = require('./routes');
 
 const app = express();
+
+// 0. Seguridad: HTTPS, proxy de confianza y cabeceras de Helmet (siempre primero)
+configurarSeguridad(app);
 
 // 1. Middlewares globales
 app.use(logger);
