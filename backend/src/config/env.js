@@ -27,11 +27,23 @@ const logLevel = nivelesValidos.includes(logLevelEnv)
   ? logLevelEnv
   : (nodeEnv === 'production' ? 'info' : 'debug');
 
+// HTTPS: en producción (Render) el certificado SSL lo gestiona la plataforma y la petición llega
+// por un proxy. FORZAR_HTTPS=false permite probar NODE_ENV=production en local sin certificado.
+const forzarHttps = nodeEnv === 'production' && process.env.FORZAR_HTTPS !== 'false';
+
+// Certificado propio (opcional): solo para probar HTTPS en local con un certificado autofirmado
+const ssl = {
+  key: process.env.SSL_KEY_PATH || '',
+  cert: process.env.SSL_CERT_PATH || ''
+};
+
 // Centraliza la configuración para no leer process.env en todo el proyecto
 module.exports = {
   port: process.env.PORT || 3000,
   nodeEnv,
   corsOrigin,
   logLevel,
+  forzarHttps,
+  ssl,
   mongodbUri: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/gestion_solicitudes'
 };

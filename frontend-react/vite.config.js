@@ -13,6 +13,13 @@ export default defineConfig(({ mode }) => {
   const analizar = mode === 'analyze'
   const esProduccion = mode === 'production' || analizar
 
+  // HTTPS: una página servida por HTTPS no puede llamar a una API por HTTP (contenido mixto)
+  const urlApi = env.VITE_API_URL || ''
+  const esLocal = /^http:\/\/(localhost|127\.0\.0\.1)/.test(urlApi)
+  if (esProduccion && urlApi.startsWith('http://') && !esLocal) {
+    throw new Error(`VITE_API_URL debe usar HTTPS en producción (valor actual: ${urlApi})`)
+  }
+
   if (esProduccion && !env.VITE_API_URL) {
     console.warn('\n[build] Aviso: VITE_API_URL no está definida; el bundle usará http://localhost:3000/api\n')
   }
