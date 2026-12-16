@@ -1,196 +1,245 @@
-# Plataforma de Gestión de Solicitudes Académicas — PA4 (Integración, Next.js, Despliegue y Producción)
+# Plataforma de Gestión de Solicitudes Académicas
+## Evaluación Integral (EI) – Programación Web II
 
-**Curso:** PROGRAMACIÓN WEB II  
+**Institución:** ISIL  
+**Curso:** Programación Web II  
 **Código:** 30690  
 **Periodo académico:** 202620  
-**Evaluación:** PA4 — Proceso de Aprendizaje 4  
-**Sesiones evaluadas:** 11 a 13  
-**Unidades:** Construcción de Aplicaciones Frontend con React.js · Despliegue y Seguridad en Aplicaciones Web  
-**Docente:** WILDER JULIO ESPINOZA BRAVO  
-**Fecha:** 24/11/2026
-**Video público de YouTube: https://youtu.be/QZ2odHTcRBY**
-
-**URL del frontend desplegado en Vercel:** https://gestion-solicitudes-academicas.vercel.app/solicitudes
----
-
-## 1. Integrantes y participación
-
-| N.º | Integrante | Rol | Participación |
-|:---:|---|---|---|
-| 1 | **Samuel Pacheco** | Integración de API REST | Conexión del frontend React con la API Node.js mediante Axios, capa de servicios, manejo de errores (`ApiError`), interceptores y validación de respuestas. |
-| 2 | **Danny Posadas** | Autenticación JWT | Registro e inicio de sesión, generación y validación de JWT, sesión mediante cookie `httpOnly`, contexto de usuario y rutas protegidas. |
-| 3 | **Juan Angel Cáceres Guerra** | Next.js | Proyecto `frontend-nextjs` con SSR, SSG y rutas dinámicas, y justificación técnica de cada estrategia. |
-| 4 | **Miguel Villa** | Despliegue en Vercel | Configuración del proyecto en Vercel, despliegue, verificación de rutas y entrega de la URL funcional. |
-| 5 | **Josep Palacios** | Preparación para producción | Optimización y minificación del build, configuración de Vite, variables de entorno, logs con niveles y monitoreo básico. |
-
-Todos los integrantes son responsables del resultado final y deben conocer la solución completa presentada.
+**Evaluación:** Evaluación Integral (EI)  
+**Sesión:** 16  
 
 ---
+
+## 1. Integrantes y responsabilidades
+
+| Parte | Integrante | Responsabilidad |
+|---|---|---|
+| 1 | Samuel Pacheco | Despliegue full-stack e infraestructura |
+| 2 | Danny Posadas | Integración funcional y configuración remota |
+| 3 | Josep Palacios | Seguridad de la aplicación |
+| 4 | Miguel Villa | Integración y preparación de evidencias del proyecto |
+| 5 | Juan Cáceres | Auditoría Lighthouse, pruebas funcionales y conclusiones |
 
 ## 2. Descripción del proyecto
 
-La Plataforma de Gestión de Solicitudes Académicas es una aplicación web que permite consultar, registrar y administrar solicitudes de estudiantes, como rectificación de notas, reserva de matrícula, cartas de presentación y exámenes extemporáneos.
+La Plataforma de Gestión de Solicitudes Académicas es una aplicación web que permite a los estudiantes registrar y consultar solicitudes académicas, como rectificación de notas, reserva de matrícula, cartas de presentación y exámenes extemporáneos.
 
-En esta cuarta etapa el frontend deja de trabajar con datos simulados: se conecta con una API REST en Node.js y Express respaldada por MongoDB, incorpora autenticación con JWT, evalúa estrategias de renderizado con Next.js, se despliega en Vercel y se prepara para un entorno de producción.
+En esta Evaluación Integral se consolida el desarrollo realizado durante el curso, integrando frontend, backend y base de datos remota, además de implementar medidas de seguridad, despliegue en la nube, auditorías y pruebas funcionales.
 
-Por el corte de la sesión 13, los contenidos de despliegue del backend (Render, MongoDB Atlas) y de seguridad (HTTPS, XSS/CSRF, Helmet.js, Lighthouse) quedan para la Evaluación Integral.
+## 3. Objetivos
 
-## 3. Objetivo
+### Objetivo general
 
-Integrar el frontend React con una API REST y sesiones JWT, aplicar SSR, SSG y rutas dinámicas con Next.js, desplegar la aplicación en Vercel y preparar el código para producción mediante optimización del build, variables de entorno, logs y monitoreo.
+Implementar y desplegar una aplicación web full-stack que permita gestionar solicitudes académicas de manera segura y eficiente.
 
----
+### Objetivos específicos
 
-## 4. Estructura del repositorio
+- Desplegar el frontend en Vercel.
+- Desplegar el backend en Render.
+- Configurar MongoDB Atlas como base de datos remota.
+- Integrar los servicios para garantizar el funcionamiento de extremo a extremo.
+- Implementar mecanismos de seguridad mediante HTTPS, protección XSS y CSRF y Helmet.js.
+- Ejecutar auditorías mediante Lighthouse.
+- Realizar pruebas funcionales y documentar los resultados.
 
-| Carpeta | Contenido |
+## 4. Tecnologías utilizadas
+
+| Tecnología | Utilización |
 |---|---|
-| `frontend-react/` | SPA en React 19 con Vite, Redux Toolkit, React Router y Axios. |
-| `frontend-nextjs/` | Proyecto Next.js (App Router) con SSR, SSG y rutas dinámicas. |
-| `backend/` | API REST en Node.js, Express y Mongoose. |
-| `docs/pa4/` | Documentación técnica de cada integrante. |
-| `docs/capturas/` | Evidencias de ejecución y pruebas. |
-| `src/` y configuración Angular en la raíz | Entrega de la PA1 (histórico, no se modifica). |
+| React | Desarrollo del frontend |
+| Next.js | Renderizado SSR, SSG y rutas dinámicas |
+| Node.js | Entorno de ejecución del backend |
+| Express | Desarrollo de API REST |
+| MongoDB Atlas | Base de datos en la nube |
+| Mongoose | Gestión de datos en MongoDB |
+| JWT | Autenticación |
+| Axios | Comunicación HTTP |
+| Helmet.js | Protección de cabeceras HTTP |
+| Vercel | Despliegue del frontend |
+| Render | Despliegue del backend |
+| GitHub | Control de versiones y documentación |
+| Lighthouse | Auditoría de calidad y rendimiento |
 
----
+## 5. Estructura del proyecto
 
-## 5. Desarrollo
+```text
+gestion-solicitudes-academicas/
+│
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── middlewares/
+│   │   ├── routes/
+│   │   └── utils/
+│   └── package.json
+│
+├── frontend-react/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── services/
+│   │   └── utils/
+│   └── package.json
+│
+├── frontend-nextjs/
+│   ├── app/
+│   ├── data/
+│   └── package.json
+│
+├── docs/
+│   └── ei/
+│       ├── 01-atlas-render.md
+│       ├── 02-integracion-end-to-end.md
+│       ├── 03-https-helmet.md
+│       ├── 04-lighthouse-pruebas.md
+│       └── capturas/
+│
+├── README.md
+└── package.json
+```
 
-El trabajo se dividió por responsabilidades y se integró mediante ramas y Pull Requests en el repositorio grupal.
+## 6. Desarrollo de la Evaluación Integral
 
-1. **Integración de API REST:** el frontend consume la API con Axios a través de una capa de servicios, con manejo de carga, errores de red, timeout y validación de datos.
-2. **Autenticación JWT:** el backend genera un token firmado al iniciar sesión y lo entrega en una cookie `httpOnly`; el frontend mantiene la sesión con un contexto y protege las rutas privadas.
-3. **Next.js:** se implementaron vistas con SSR y SSG y una ruta dinámica, justificando cada elección.
-4. **Despliegue en Vercel:** se publicó el frontend y se verificaron sus rutas principales.
-5. **Preparación para producción:** se optimizó el build, se configuraron variables de entorno y se añadieron logs y monitoreo.
+### Parte 1. Despliegue full-stack en la nube
 
----
+Se realizó la configuración de los servicios necesarios para ejecutar la aplicación en un entorno de producción.
 
-## 6. Solución propuesta
+- Frontend desplegado en Vercel.
+- Backend desplegado en Render.
+- Base de datos configurada mediante MongoDB Atlas.
+- Configuración de variables de entorno para la comunicación entre servicios.
 
-### Actividad 1 — Consumo de APIs y sesiones JWT en React
+**Enlaces de producción:**
 
-- Capa de datos en tres niveles: `useSolicitudes` (hook) → `solicitudesService.js` (un método por endpoint, con validación de respuesta) → `api.js` (instancia de Axios).
-- `ApiError` unifica los errores en cuatro tipos: `RED`, `TIMEOUT`, `HTTP` y `VALIDACION`.
-- Rutas de autenticación del backend: `POST /api/usuarios/registro`, `POST /api/usuarios/login`, `GET /api/usuarios/me` y `POST /api/usuarios/logout`.
-- Contraseñas con hash `bcryptjs`; token firmado con `jsonwebtoken`.
-- La sesión se guarda en una cookie `httpOnly` con `sameSite: 'lax'` y `secure` en producción, de modo que JavaScript del navegador no puede leer el token.
-- En React, `UsuarioContext` guarda el usuario autenticado y `ProtectedRoute` redirige a `/login` cuando no hay sesión.
+- Frontend: https://gestion-solicitudes-academicas-puce.vercel.app
+- Backend: https://gestion-solicitudes-api.onrender.com
 
-**Rutas del frontend React:**
+Documentación: `docs/ei/01-atlas-render.md`
 
-| Ruta | Vista | Acceso |
+### Parte 2. Integración funcional y configuración remota
+
+Se trabajó en la comunicación entre frontend, backend y base de datos remota para permitir el funcionamiento de las principales funcionalidades de la plataforma.
+
+Se consideraron los siguientes procesos:
+
+- Autenticación de usuarios.
+- Consulta de solicitudes académicas.
+- Registro de solicitudes.
+- Actualización de información.
+- Comunicación entre los servicios desplegados.
+
+Documentación: `docs/ei/02-integracion-end-to-end.md`
+
+### Parte 3. Seguridad de la aplicación
+
+Se incorporaron mecanismos de seguridad para proteger la aplicación y reducir riesgos asociados a su exposición en Internet.
+
+Se trabajaron los siguientes aspectos:
+
+- HTTPS y certificados SSL.
+- Protección contra ataques XSS.
+- Protección contra ataques CSRF.
+- Implementación de Helmet.js en Express.
+- Configuración de seguridad y manejo de solicitudes.
+
+Documentación: `docs/ei/03-https-helmet.md`
+
+### Parte 4. Integración y revisión del proyecto
+
+Se consolidaron los componentes desarrollados por el equipo y se organizaron las evidencias y documentación necesarias para la revisión de la solución.
+
+### Parte 5. Auditoría Lighthouse, pruebas y conclusiones
+
+Se realizó una auditoría utilizando Lighthouse de Google Chrome sobre la aplicación desplegada, en modo Desktop.
+
+**Resultados obtenidos:**
+
+| Categoría | Puntuación |
+|---|---:|
+| Performance | 99 |
+| Accessibility | 95 |
+| Best Practices | 96 |
+| SEO | 90 |
+
+Los resultados reflejan un desempeño favorable en las cuatro categorías evaluadas.
+
+**Pruebas funcionales realizadas:**
+
+| N.º | Prueba | Resultado |
 |---|---|---|
-| `/login` | Inicio de sesión | Pública |
-| `/registro` | Registro de usuario | Pública |
-| `/` | Página principal | Protegida |
-| `/solicitudes` | Gestión de solicitudes | Protegida |
-| `/nueva-solicitud` | Registro de una solicitud | Protegida |
-| `/resumen` | Resumen de información | Protegida |
+| 1 | Inicio de sesión | Correcto |
+| 2 | Visualización de solicitudes | Correcto |
+| 3 | Filtro por estado | Correcto |
+| 4 | Registro de solicitudes | Correcto |
+| 5 | Actualización de estado | Correcto |
+| 6 | Eliminación de solicitudes | Correcto |
 
-### Actividad 2 — Next.js: SSR, SSG y rutas dinámicas
+Se verificó el funcionamiento de estas operaciones utilizando datos de prueba y comprobando los resultados directamente en la aplicación desplegada.
 
-| Ruta | Estrategia | Justificación |
-|---|---|---|
-| `/solicitudes` | SSR (`connection()`) | El listado se genera en cada petición, porque puede cambiar. |
-| `/informacion` | SSG | Contenido estable que se genera una sola vez en la compilación. |
-| `/solicitudes/[id]` | Ruta dinámica + `generateStaticParams()` | Genera una página estática por cada solicitud (101 a 104). |
+Documentación: `docs/ei/04-lighthouse-pruebas.md`
 
-### Actividad 3 — Despliegue del frontend en Vercel
+## 7. Evidencias del proyecto
 
-- Frontend desplegado en Vercel: **[PEGAR AQUÍ LA URL DE VERCEL]**
-- Rutas verificadas tras el despliegue: **[COMPLETAR]**
-- Variables de entorno cargadas en el panel de Vercel: **[COMPLETAR]**
+Las evidencias de la Evaluación Integral se encuentran organizadas en `docs/ei/capturas/`.
 
-### Actividad 4 — Preparación para producción
+Entre ellas se incluyen:
 
-**Variables de entorno**
+- Despliegue del frontend en Vercel.
+- Despliegue del backend en Render.
+- Configuración de la API.
+- Comunicación entre frontend y backend.
+- Registro e inicio de sesión.
+- Configuración de seguridad.
+- Resultados de Lighthouse.
+- Pruebas funcionales de solicitudes.
 
-| Archivo | Uso |
-|---|---|
-| `backend/.env.example` | Plantilla del backend: `PORT`, `NODE_ENV`, `CORS_ORIGIN`, `MONGODB_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `LOG_LEVEL`. |
-| `frontend-react/.env.example` | Desarrollo: `VITE_API_URL`, `VITE_LOG_LEVEL`, `VITE_MONITOREO_URL`. |
-| `frontend-react/.env.production.example` | Plantilla para producción. En Vercel se cargan desde el panel, no se sube ningún `.env` real. |
+## 8. Instalación y ejecución
 
-En `NODE_ENV=production` el backend se niega a arrancar si faltan `MONGODB_URI`, `CORS_ORIGIN` o `JWT_SECRET`.
+### Requisitos
 
-**Optimización y minificación (`frontend-react/vite.config.js`)**
+- Node.js.
+- npm.
+- MongoDB local para ejecución en entorno de desarrollo, o una URI de MongoDB Atlas configurada.
 
-- Minificación con esbuild.
-- Eliminación de `debugger` y de llamadas sueltas a `console.log`, `console.info` y `console.debug` en el build de producción.
-- Separación en chunks (`react`, `router`, `estado`, `http` y código propio) para aprovechar la caché del navegador.
-- Constantes de compilación `__APP_VERSION__` y `__BUILD_DATE__`.
-- `npm run analyze` genera `stats.html`, un mapa visual del bundle.
+### Instalación
 
-| Medición | Antes | Después |
-|---|---|---|
-| Archivos JavaScript | 1 | 5 |
-| Código propio | 363.56 kB (120.19 kB gzip) | [COMPLETAR] kB |
-| Total JavaScript | 363.56 kB | [COMPLETAR] kB |
-
-El tamaño total no se reduce, porque React pesa lo mismo. La mejora es la caché: las librerías casi no cambian, así que el navegador no las vuelve a descargar cuando se actualiza el código propio.
-
-**Webpack y Babel.** Este frontend usa Vite, que cumple ese papel: empaqueta con Rollup y transpila con esbuild, y el plugin de React compila el JSX. `manualChunks` equivale al `splitChunks` de Webpack. Next.js utiliza su propio compilador interno.
-
-**Logs**
-
-- Frontend: `utils/logger.js` con niveles `debug`, `info`, `warn`, `error` y `silent`. Por defecto muestra todo en desarrollo y solo `warn` y `error` en producción. Se controla con `VITE_LOG_LEVEL`.
-- Backend: `utils/logger.js` y middleware que registra cada petición (método, ruta, código y duración). Usa texto legible en desarrollo y JSON en producción. El nivel de cada registro depende del código: 5xx = `error`, 4xx = `warn`, resto = `info`.
-
-**Monitoreo**
-
-- `ErrorBoundary` captura errores de renderizado de React.
-- `utils/monitoreo.js` captura errores globales y promesas rechazadas, y mide el LCP y el tiempo de carga.
-- Opcionalmente envía los errores a una URL externa (`VITE_MONITOREO_URL`) con `sendBeacon`.
-- `GET /api/health` devuelve el estado de la API: uptime, memoria y conexión con MongoDB (responde 503 si la base de datos no está conectada).
-- El backend registra los errores no manejados y cierra de forma ordenada ante `SIGTERM` y `SIGINT`.
-
----
-
-## 7. Cómo ejecutar o revisar el proyecto
-
-**Requisitos:** Node.js 20 o superior y MongoDB en ejecución en `127.0.0.1:27017`.
-
-**1. Clonar e instalar dependencias**
+Clonar el repositorio:
 
 ```bash
 git clone https://github.com/seph1924/gestion-solicitudes-academicas.git
 cd gestion-solicitudes-academicas
+```
+
+Instalar dependencias:
+
+```bash
 npm install
 npm install --prefix frontend-react
 npm install --prefix backend
 ```
 
-**2. Configurar variables de entorno**
+Configurar las variables de entorno utilizando los archivos `.env.example` correspondientes.
+
+No publicar credenciales, contraseñas, tokens ni archivos `.env` reales.
+
+### Ejecución
+
+Para iniciar los servicios, utilizar los comandos definidos en los respectivos archivos `package.json`.
+
+Frontend React:
 
 ```bash
-cp backend/.env.example backend/.env
-cp frontend-react/.env.example frontend-react/.env
-```
-
-Genera la clave del JWT y pégala en `JWT_SECRET` dentro de `backend/.env`:
-
-```bash
-node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
-```
-
-No subas los archivos `.env` al repositorio.
-
-**3. Ejecutar frontend React y backend a la vez**
-
-```bash
+cd frontend-react
 npm run dev
 ```
 
-| Servicio | Dirección |
-|---|---|
-| Frontend React | http://localhost:5173 |
-| API | http://localhost:3000/api |
-| Health | http://localhost:3000/api/health |
+Backend:
 
-Registra un usuario en `http://localhost:5173/registro` e inicia sesión en `/login`.
+```bash
+cd backend
+npm run dev
+```
 
-**4. Ejecutar el proyecto Next.js**
+Next.js:
 
 ```bash
 cd frontend-nextjs
@@ -198,48 +247,20 @@ npm install
 npm run dev
 ```
 
-**5. Revisar la preparación para producción**
-
-```bash
-cd frontend-react
-npm run lint
-npm run build:prod
-npm run analyze
-```
-
----
-
-## 8. Evidencias
-
-La documentación técnica detallada está en `docs/pa4/`:
-
-| Documento | Contenido |
-|---|---|
-| `01-integracion-api-rest.md` | Integración con la API REST. |
-| `02-nextjs-ssr-ssg-rutas-dinamicas.md` | Next.js con SSR, SSG y rutas dinámicas. |
-| `05-preparacion-produccion.md` | Preparación para producción *(pendiente de añadir)*. |
-
-Capturas de la preparación para producción, en `docs/capturas/pa4/produccion/`:
-
-- Build antes y después de la optimización.
-- Mapa del bundle (`stats.html`).
-- Logs por petición del backend.
-- Respuesta de `/api/health`.
-- Error al arrancar en producción con variables faltantes.
-- Consola del navegador con logs y métricas.
-
----
-
 ## 9. Conclusiones
 
-- El frontend dejó de depender de datos simulados: ahora consume una API real con manejo uniforme de errores y sesiones seguras con JWT.
-- Next.js permite elegir la estrategia de renderizado según la vista: SSR para contenido que cambia y SSG para contenido estable.
-- Desplegar en Vercel permite revisar la aplicación fuera del entorno local.
-- Preparar la aplicación para producción implica configuración por entorno, un build optimizado, logs con niveles y monitoreo básico. Esto la hace mantenible y permite detectar problemas a tiempo.
-- El trabajo se integró mediante ramas y Pull Requests, resolviendo conflictos entre las partes de cada integrante.
+La Evaluación Integral permitió consolidar los conocimientos adquiridos durante el curso mediante el desarrollo y despliegue de una aplicación web full-stack.
 
----
+La integración de React, Node.js, Express y MongoDB Atlas permitió disponer de una solución que conecta sus principales componentes en un entorno remoto.
+
+Asimismo, la incorporación de mecanismos de seguridad contribuye a proteger la aplicación y sus comunicaciones.
+
+La auditoría Lighthouse permitió evaluar el rendimiento, la accesibilidad, las buenas prácticas y el SEO, obteniendo puntuaciones de 99, 95, 96 y 90, respectivamente.
+
+Finalmente, las pruebas funcionales permitieron comprobar el comportamiento de las operaciones principales de la plataforma, incluyendo autenticación, consulta, registro, actualización y eliminación de solicitudes.
 
 ## 10. Video de exposición
 
-**Video público de YouTube:** [PEGAR AQUÍ EL ENLACE]
+**Video público de YouTube:** 
+
+Todos los integrantes participan en la exposición y presentan sus respectivas responsabilidades, procedimientos y resultados del proyecto.
