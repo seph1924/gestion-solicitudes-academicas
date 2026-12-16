@@ -261,6 +261,6 @@ Finalmente, las pruebas funcionales permitieron comprobar el comportamiento de l
 
 ## 10. Video de exposición
 
-**Video público de YouTube:** 
+**Video público de YouTube:** https://youtu.be/LL6kxBIghzU
 
 Todos los integrantes participan en la exposición y presentan sus respectivas responsabilidades, procedimientos y resultados del proyecto.
